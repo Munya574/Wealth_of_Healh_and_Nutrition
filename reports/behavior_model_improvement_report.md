@@ -1,8 +1,8 @@
 # Behavior Model Improvement and Locked Validation Report
 
-**Project:** Wealth of Health and Nutrition  
-**Status:** Local research candidate; no commit, push, pull request, or team-file replacement performed  
-**Primary audience:** Project teammates, instructors, and technical reviewers  
+**Project:** Wealth of Health and Nutrition
+**Status:** Local research candidate; no commit, push, pull request, or team-file replacement performed
+**Primary audience:** Project teammates, instructors, and technical reviewers
 **Analysis date:** July 31, 2026
 
 ## Executive decision

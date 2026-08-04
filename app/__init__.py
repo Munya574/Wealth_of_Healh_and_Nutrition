@@ -1,0 +1,1 @@
+"""Local educational Streamlit MVP."""

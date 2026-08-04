@@ -1,8 +1,8 @@
 # Wealth of Health and Nutrition — Training-Only Modeling Manual
 
-**Version:** July 29, 2026  
-**Audience:** project team, instructors, reviewers, and first-time contributors  
-**Current scope:** frozen-cohort alignment, RF/LR/K-means development, and one-time validation  
+**Version:** July 29, 2026
+**Audience:** project team, instructors, reviewers, and first-time contributors
+**Current scope:** frozen-cohort alignment, RF/LR/K-means development, and one-time validation
 **Deliberately deferred:** recommendation-system design and presentation demo
 
 > **Post-validation redesign note (July 29, 2026):** The original model record

@@ -1,8 +1,8 @@
 # Actionable Model Redesign: Training-Only Evidence and Decision Record
 
-**Version:** July 29, 2026  
-**Audience:** project team, instructors, technical reviewers, and future contributors  
-**Decision supported:** how to improve the supervised models before building the recommendation system  
+**Version:** July 29, 2026
+**Audience:** project team, instructors, technical reviewers, and future contributors
+**Decision supported:** how to improve the supervised models before building the recommendation system
 **Evidence boundary:** 9,478 frozen training participants only; no new frozen-test evaluation in this redesign
 
 ## Technical summary

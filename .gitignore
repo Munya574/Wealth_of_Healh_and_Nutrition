@@ -8,6 +8,10 @@ data/processed/*
 *.xpt
 # Large CSVs — keep small reference CSVs by force-adding with `git add -f`
 *.csv
+!reports/final_project/*.csv
+!presentation_package/*.csv
+!archive/legacy_manifest.csv
+!course_release_v1/locked_artifacts/*.csv
 
 # === Python ===
 __pycache__/
@@ -33,3 +37,16 @@ ENV/
 .idea/
 .DS_Store
 Thumbs.db
+
+# === Local release/audit material (never publish) ===
+course_release_v1/commands.jsonl
+course_release_v1/logs/
+course_release_v1/test_results/
+course_release_v1/environment/
+course_release_v1/*.patch
+course_release_v1/git_*.txt
+course_release_v1/file_change_manifest.json
+course_release_v1/artifact_hashes.json
+course_release_v1/run_manifest.json
+course_release_v1/failure_log.jsonl
+tmp/

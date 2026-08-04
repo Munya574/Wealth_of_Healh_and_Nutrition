@@ -36,6 +36,26 @@ def test_metrics_without_probability():
     assert m["accuracy"] == 1.0
 
 
+def test_validate_predictions_rejects_reordered_uids():
+    p = _perfect_predictions(10)
+    ev.validate_predictions(p, p["uid"], p["y_true"])
+    reordered = p.iloc[::-1].reset_index(drop=True)
+    try:
+        ev.validate_predictions(reordered, p["uid"], p["y_true"])
+    except ValueError as error:
+        assert "UID" in str(error)
+    else:
+        raise AssertionError("Reordered predictions were not rejected")
+
+
+def test_bootstrap_intervals_are_bounded():
+    p = _perfect_predictions(100)
+    intervals = ev.bootstrap_metric_intervals(p, n_bootstrap=30)
+    assert set(intervals["metric"]) >= {"roc_auc", "recall", "f1", "brier"}
+    assert (intervals["lower"] <= intervals["estimate"]).all()
+    assert (intervals["estimate"] <= intervals["upper"]).all()
+
+
 def test_no_skill_baseline_predicts_majority():
     # 70% negative -> most_frequent baseline predicts all 0.
     y_train = np.array([0] * 70 + [1] * 30)
