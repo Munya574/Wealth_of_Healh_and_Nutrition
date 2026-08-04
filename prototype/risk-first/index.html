@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metabolic Screening Risk Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <div class="prototype-note">SIMULATED EXAMPLE · LAYOUT ONLY · NOT A REAL ASSESSMENT</div>
+
+    <header class="hero">
+      <p class="eyebrow">Metabolic screening risk</p>
+      <div class="risk-row">
+        <h1 id="risk-result">INCONCLUSIVE</h1>
+        <span id="support-label" class="support-label">Limited data support</span>
+      </div>
+      <p id="qualifier" class="qualifier">Experimental screening signal · Not a diagnosis</p>
+    </header>
+
+    <section class="panel" aria-labelledby="why-title">
+      <h2 id="why-title">Why this result</h2>
+      <ul id="reasons" class="reason-list"></ul>
+    </section>
+
+    <section class="panel action-panel" aria-labelledby="action-title">
+      <h2 id="action-title">What you can do</h2>
+      <p class="action-label">Primary action</p>
+      <p id="primary-action" class="primary-action"></p>
+      <div id="secondary-wrap">
+        <p class="action-label">Optional secondary action</p>
+        <p id="secondary-action"></p>
+      </div>
+      <p class="safety">Actions come from observed behavior gaps and rules, not from BMI, age, global feature importance, or imputed values.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="coverage-title">
+      <div class="section-heading">
+        <h2 id="coverage-title">Data used</h2>
+        <span id="tier-code">Tier A</span>
+      </div>
+      <div id="data-blocks" class="data-blocks"></div>
+      <div class="meter" aria-label="Data support">
+        <span id="meter-fill"></span>
+      </div>
+      <p id="add-data-prompt" class="prompt">Adding eligible measurements may strengthen the assessment at the population tier level.</p>
+    </section>
+
+    <section class="controls" aria-label="Prototype tier selector">
+      <label for="tier-select">Preview a validated data tier</label>
+      <select id="tier-select">
+        <option value="A">Behavior only</option>
+        <option value="AB">Behavior + context</option>
+        <option value="ABC">Behavior + context + BMI</option>
+        <option value="D2">Partial clinical: waist + HbA1c</option>
+      </select>
+    </section>
+
+    <details class="details panel">
+      <summary>How reliable is this assessment?</summary>
+      <dl id="validation-details"></dl>
+      <p id="limitation-detail"></p>
+    </details>
+
+    <details class="details panel">
+      <summary>Why this action?</summary>
+      <p id="action-rationale"></p>
+      <p>Evidence sources: HHS Physical Activity Guidelines for Americans, 2nd edition; Dietary Guidelines for Americans, 2025–2030.</p>
+    </details>
+  </main>
+  <script src="app.js?v=2"></script>
+</body>
+</html>

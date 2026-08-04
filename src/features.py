@@ -26,6 +26,33 @@ RF_OPTIONAL_FEATURES = [
     "avg_drinks_per_day",
 ]
 
+# These three fields describe behaviors that can plausibly be acted on in the
+# recommendation layer. ``smoked_100_cigs`` is intentionally excluded because
+# it records lifetime history rather than a behavior the participant can undo.
+RF_ACTIONABLE_EXTENSION_FEATURES = [
+    "sleep_hours",
+    "vigorous_rec_min_week",
+    "avg_drinks_per_day",
+]
+
+RF_HISTORY_FEATURES = ["smoked_100_cigs"]
+
+RF_ACTIONABLE_FEATURES = RF_FEATURES + RF_ACTIONABLE_EXTENSION_FEATURES
+RF_EXTENDED_FEATURES = RF_FEATURES + RF_OPTIONAL_FEATURES
+
+# Frozen from the five-fold RF permutation-stability analysis. These are the
+# original core-model handoff features for the interpretable Logistic
+# Regression model. A separately versioned actionable-extension experiment
+# must write and use its own training-selected handoff list rather than silently
+# replacing this historical baseline.
+LR_FEATURES = [
+    "moderate_rec_min_week",
+    "energy_kcal",
+    "potassium_mg",
+    "sedentary_min",
+    "fiber_g",
+]
+
 KMEANS_FEATURES = [
     "age", "sex", "race_eth", "education", "income_poverty_ratio",
     "food_security_adult",

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metabolic Screening Support · v3</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <div class="prototype-note">COURSE PROTOTYPE · DE-IDENTIFIED EXAMPLE · NOT A DIAGNOSIS</div>
+    <header class="hero">
+      <p class="eyebrow">Metabolic screening support</p>
+      <div class="result-row">
+        <div>
+          <span class="mini-label">RISK</span>
+          <h1 id="risk-result">INCONCLUSIVE</h1>
+        </div>
+        <div class="support-box">
+          <span class="mini-label">DATA SUPPORT</span>
+          <strong id="support-label">Limited</strong>
+        </div>
+      </div>
+      <p id="qualifier" class="qualifier"></p>
+    </header>
+
+    <section class="panel" aria-labelledby="why-title">
+      <h2 id="why-title">Why</h2>
+      <ul id="reasons" class="reason-list"></ul>
+    </section>
+
+    <section class="panel action-panel" aria-labelledby="action-title">
+      <h2 id="action-title">What you can do</h2>
+      <p id="primary-action" class="primary-action"></p>
+      <p id="secondary-action" class="secondary-action"></p>
+      <p class="safety">Actions use directly observed behaviors. Age, sex, race, income, BMI, imputed values, and model importance are never actions.</p>
+    </section>
+
+    <section class="controls" aria-label="De-identified example selector">
+      <label for="scenario-select">Preview current v3 behavior</label>
+      <select id="scenario-select">
+        <option value="r1">R1 · behavior only</option>
+        <option value="r2">R2 · behavior + context</option>
+        <option value="r3_low">R3 · Low external example</option>
+        <option value="r3_elevated" selected>R3 · Elevated external example</option>
+        <option value="r3_high">R3 · High external example</option>
+        <option value="d1">R4-D1 · waist supported</option>
+        <option value="d2">R4-D2 · waist + HbA1c</option>
+        <option value="d3">R4-D3 · waist + HbA1c + lipids</option>
+        <option value="r5">R5 · complete 3-of-5 status</option>
+      </select>
+    </section>
+
+    <details class="panel details">
+      <summary>Assessment details</summary>
+      <dl id="assessment-details"></dl>
+      <h3>Data used</h3>
+      <div id="data-used" class="chips"></div>
+      <h3>Data missing</h3>
+      <div id="data-missing" class="chips"></div>
+      <h3>Limitations</h3>
+      <ul id="limitations"></ul>
+    </details>
+
+    <details class="panel details">
+      <summary>Recommendation evidence</summary>
+      <p id="observed-gap"></p>
+      <p id="model-support"></p>
+      <p id="guideline-basis"></p>
+      <p id="safety-notes"></p>
+    </details>
+  </main>
+  <script src="app.js?v=3"></script>
+</body>
+</html>

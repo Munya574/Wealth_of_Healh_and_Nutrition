@@ -8,7 +8,6 @@ import pandas as pd
 FLAG_COLUMNS = [
     "waist_flag", "bp_flag", "triglycerides_flag", "hdl_flag", "hba1c_flag",
 ]
-NON_TRIGLYCERIDE_FLAGS = ["waist_flag", "bp_flag", "hdl_flag", "hba1c_flag"]
 
 
 def _nullable_flag(known: pd.Series, positive: pd.Series) -> pd.Series:
@@ -61,9 +60,16 @@ def score_metabolic_components(df: pd.DataFrame) -> pd.DataFrame:
 def build_metabolic_targets(df: pd.DataFrame) -> pd.DataFrame:
     """Return component flags, strict label, and deterministic primary label.
 
-    The primary label recovers a triglycerides-missing record only when the four
-    known components make the final class invariant: 0-1 positives -> 0;
-    3-4 positives -> 1; exactly 2 positives remains unresolved.
+    The strict label requires all five components. The primary label applies a
+    generalized deterministic rule for any missing component pattern:
+
+    - positive when at least three observed components are already positive;
+    - negative when even treating every missing component as positive cannot
+      reach three;
+    - unresolved otherwise.
+
+    No marker is imputed or guessed. A label is recovered only when every possible
+    value of the missing component(s) leads to the same final class.
     """
     out = score_metabolic_components(df)
     out["metabolic_component_count_known"] = out[FLAG_COLUMNS].sum(
@@ -76,19 +82,27 @@ def build_metabolic_targets(df: pd.DataFrame) -> pd.DataFrame:
         all_five, out[FLAG_COLUMNS].sum(axis=1).ge(3)
     )
 
-    other_four_known = out[NON_TRIGLYCERIDE_FLAGS].notna().all(axis=1)
-    triglycerides_only_missing = out["triglycerides_flag"].isna() & other_four_known
-    other_sum = out[NON_TRIGLYCERIDE_FLAGS].sum(axis=1)
-    determinable = triglycerides_only_missing & (other_sum.le(1) | other_sum.ge(3))
+    known_positive = out["metabolic_component_count_known"]
+    missing_n = len(FLAG_COLUMNS) - out["metabolic_component_known_n"]
+    definitely_positive = known_positive.ge(3).fillna(False)
+    definitely_negative = known_positive.add(missing_n).lt(3).fillna(False)
+    determinable = definitely_positive | definitely_negative
 
-    out["metabolic_syndrome"] = out["metabolic_syndrome_strict"].copy()
-    out.loc[determinable, "metabolic_syndrome"] = other_sum.loc[determinable].ge(3).astype("int8")
+    out["metabolic_syndrome"] = _nullable_flag(
+        determinable,
+        definitely_positive,
+    )
 
     out["label_basis"] = pd.Series(pd.NA, index=out.index, dtype="string")
     out.loc[all_five, "label_basis"] = "all_5_observed"
-    out.loc[determinable, "label_basis"] = "triglycerides_missing_but_label_determinable"
-    out.loc[triglycerides_only_missing & other_sum.eq(2), "label_basis"] = (
-        "triglycerides_required_to_resolve"
+    out.loc[~all_five & definitely_positive, "label_basis"] = (
+        "missing_components_but_definitely_positive"
+    )
+    out.loc[~all_five & definitely_negative, "label_basis"] = (
+        "missing_components_but_definitely_negative"
+    )
+    out.loc[~determinable & ~all_five, "label_basis"] = (
+        "missing_components_unresolved"
     )
     return out
 

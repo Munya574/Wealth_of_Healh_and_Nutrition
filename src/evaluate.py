@@ -70,6 +70,39 @@ def load_predictions(path: str | Path) -> pd.DataFrame:
     return preds
 
 
+def validate_predictions(
+    preds: pd.DataFrame,
+    expected_uids=None,
+    expected_y_true=None,
+) -> dict[str, int]:
+    """Reject malformed, duplicated, reordered, or mislabelled predictions."""
+    missing = [column for column in PREDICTION_COLUMNS if column not in preds.columns]
+    if missing:
+        raise KeyError(f"Predictions file missing columns: {missing}")
+    if preds[PREDICTION_COLUMNS].isna().any().any():
+        raise ValueError("Predictions contain missing required values")
+    if preds["uid"].duplicated().any():
+        raise ValueError("Predictions contain duplicate UIDs")
+    if not preds["y_true"].isin([0, 1]).all() or not preds["y_pred"].isin([0, 1]).all():
+        raise ValueError("y_true and y_pred must contain only 0/1")
+    if not preds["y_prob"].between(0, 1, inclusive="both").all():
+        raise ValueError("y_prob must be between 0 and 1")
+
+    if expected_uids is not None:
+        expected_uids = np.asarray(expected_uids)
+        actual_uids = preds["uid"].to_numpy()
+        if not np.array_equal(actual_uids, expected_uids):
+            raise ValueError("Prediction UIDs do not exactly match frozen test UID order")
+    if expected_y_true is not None:
+        expected_y_true = np.asarray(expected_y_true).astype(int)
+        if not np.array_equal(preds["y_true"].to_numpy(), expected_y_true):
+            raise ValueError("Prediction labels do not match frozen test labels")
+    return {
+        "n": int(len(preds)),
+        "positive_n": int(preds["y_true"].sum()),
+    }
+
+
 def classification_metrics(y_true, y_pred, y_prob=None) -> dict:
     """Confusion-matrix counts + standard classification metrics.
 
@@ -88,6 +121,9 @@ def classification_metrics(y_true, y_pred, y_prob=None) -> dict:
         "balanced_accuracy": float(balanced_accuracy_score(y_true, y_pred)),
         "precision": float(precision_score(y_true, y_pred, zero_division=0)),
         "recall": float(recall_score(y_true, y_pred, zero_division=0)),
+        "specificity": float(tn / (tn + fp)) if (tn + fp) else float("nan"),
+        "false_positive_rate": float(fp / (fp + tn)) if (fp + tn) else float("nan"),
+        "false_negative_rate": float(fn / (fn + tp)) if (fn + tp) else float("nan"),
         "f1": float(f1_score(y_true, y_pred, zero_division=0)),
         "tn": int(tn), "fp": int(fp), "fn": int(fn), "tp": int(tp),
     }
@@ -102,6 +138,57 @@ def classification_metrics(y_true, y_pred, y_prob=None) -> dict:
             metrics["pr_auc"] = float("nan")
         metrics["brier"] = float(brier_score_loss(y_true, y_prob))
     return metrics
+
+
+def bootstrap_metric_intervals(
+    preds: pd.DataFrame,
+    *,
+    n_bootstrap: int = 1000,
+    random_state: int = 42,
+    confidence: float = 0.95,
+) -> pd.DataFrame:
+    """Participant-level percentile intervals for key held-out metrics."""
+    validate_predictions(preds)
+    rng = np.random.default_rng(random_state)
+    metric_names = [
+        "roc_auc",
+        "pr_auc",
+        "balanced_accuracy",
+        "precision",
+        "recall",
+        "f1",
+        "brier",
+    ]
+    samples = {metric: [] for metric in metric_names}
+    n = len(preds)
+    for _ in range(n_bootstrap):
+        sampled = preds.iloc[rng.integers(0, n, size=n)]
+        if sampled["y_true"].nunique() < 2:
+            continue
+        metrics = classification_metrics(
+            sampled["y_true"],
+            sampled["y_pred"],
+            sampled["y_prob"],
+        )
+        for metric in metric_names:
+            samples[metric].append(metrics[metric])
+
+    alpha = (1.0 - confidence) / 2.0
+    point = classification_metrics(preds["y_true"], preds["y_pred"], preds["y_prob"])
+    rows = []
+    for metric in metric_names:
+        values = np.asarray(samples[metric], dtype=float)
+        rows.append(
+            {
+                "metric": metric,
+                "estimate": float(point[metric]),
+                "lower": float(np.quantile(values, alpha)),
+                "upper": float(np.quantile(values, 1.0 - alpha)),
+                "confidence": float(confidence),
+                "bootstrap_replicates": int(len(values)),
+            }
+        )
+    return pd.DataFrame(rows)
 
 
 def no_skill_baseline(

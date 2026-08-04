@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wealth-of-health.example/schemas/connected_health_event_v1.schema.json",
+  "title": "Connected health observation event v1",
+  "description": "Connector-ready contract only. It does not assert that Apple Health, HealthKit, or another source is currently integrated.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "participant_key",
+    "source_type",
+    "observation_type",
+    "observed_at",
+    "value",
+    "unit",
+    "provenance",
+    "quality"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "connected_health_event_v1"
+    },
+    "participant_key": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Product-scoped pseudonymous key; not NHANES SEQN."
+    },
+    "source_type": {
+      "enum": ["manual_entry", "questionnaire", "device_export", "clinical_export", "nhanes_simulation"]
+    },
+    "source_name": {
+      "type": ["string", "null"]
+    },
+    "observation_type": {
+      "enum": [
+        "steps",
+        "active_minutes",
+        "sedentary_minutes",
+        "sleep_duration",
+        "body_weight",
+        "waist_circumference"
+      ]
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "period_start": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "period_end": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "value": {
+      "type": "number"
+    },
+    "unit": {
+      "enum": ["count/day", "min/day", "min/week", "hours/day", "kg", "cm"]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["collection_method", "original_field", "ingested_at"],
+      "properties": {
+        "collection_method": {
+          "enum": ["self_report", "device_measured", "clinician_measured", "research_dataset"]
+        },
+        "original_field": {
+          "type": "string"
+        },
+        "device_or_dataset_version": {
+          "type": ["string", "null"]
+        },
+        "ingested_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "is_observed", "is_imputed"],
+      "properties": {
+        "status": {
+          "enum": ["accepted", "provisional", "rejected"]
+        },
+        "is_observed": {
+          "const": true
+        },
+        "is_imputed": {
+          "const": false
+        },
+        "reason": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "consent_scope": {
+      "type": ["string", "null"]
+    }
+  }
+}

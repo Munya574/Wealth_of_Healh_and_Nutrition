@@ -1,0 +1,19 @@
+{
+  "data_block_definition": "data_blocks_v1",
+  "tier_definition": "risk_tiers_v1",
+  "risk_model_family": "risk_feasibility_v1",
+  "split_manifest": "training_only_cycle_cv_v1",
+  "validation_artifacts": "tier_validation_v1",
+  "product_prototype": "risk_first_prototype_v1",
+  "connector_schema": "connected_health_event_v1",
+  "official_target": "phase1_generalized_recovery_measurement_only_unchanged",
+  "development_population": "frozen training UIDs only",
+  "legacy_holdout_policy": "not loaded or used for selection, calibration, thresholds, or architecture decisions",
+  "blocked_items": [
+    "official target changes",
+    "medication-aware official label",
+    "unresolved blood-pressure target or input changes",
+    "product-facing disease probabilities",
+    "actual Apple Health or HealthKit integration"
+  ]
+}

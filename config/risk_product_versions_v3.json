@@ -1,0 +1,23 @@
+{
+  "architecture": "M1_tier_specific_risk_engine_v3",
+  "decision_registry": "approved_decisions_v3",
+  "risk_engine": "m1_risk_engine_router_v3",
+  "risk_model": "m1_tier_specific_v3",
+  "calibration": "nested_cycle_calibration_v3",
+  "threshold_policy": "global_bands_subgroup_abstention_v3",
+  "recommendation_engine": "hybrid_guideline_rf_v3",
+  "guideline_registry": "official_adult_guidelines_v3_2026-08-03",
+  "diet_association": "diet_metabolic_association_v3",
+  "external_validation": "untouched_external_validation_v3_2011_2012",
+  "prototype": "risk_first_v3",
+  "target_r1_r3": "phase1_generalized_deterministic_recovery_unchanged",
+  "target_r4": "strict_complete_five_component_status",
+  "target_r5": "deterministic_project_defined_3_of_5",
+  "development_split": "frozen_training_uids_only",
+  "legacy_holdout_policy": "not_loaded_for_model_calibration_threshold_or_selection",
+  "numeric_probability_display": false,
+  "decision_ids": [
+    "D1", "D2", "D3", "D4", "D5", "D6", "D7",
+    "D8", "D9", "D10", "D11", "D12", "D13", "D14"
+  ]
+}
