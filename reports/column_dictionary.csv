@@ -47,5 +47,5 @@ hba1c_flag,label_construction (excluded from RF/LR),float64,8.48,HbA1c component
 metabolic_component_count_known,label_construction (excluded from RF/LR),float64,4.5,Count of observed positive components
 metabolic_component_known_n,label_construction (excluded from RF/LR),int64,0.0,Number of observed (non-missing) components
 metabolic_syndrome_strict,label_construction (excluded from RF/LR),float64,60.82,Label using all 5 observed components (audit)
-metabolic_syndrome,label_construction (excluded from RF/LR),float64,28.91,PRIMARY label: strict + deterministic triglyceride recovery
-label_basis,label_construction (excluded from RF/LR),object,16.54,How the label was decided (all_5 / recovered / unresolved)
+metabolic_syndrome,label_construction (excluded from RF/LR),float64,25.24,PRIMARY label: strict + generalized deterministic recovery for any missing-component pattern
+label_basis,label_construction (excluded from RF/LR),object,0.00,How the label was decided (all 5 observed / definitely positive / definitely negative / unresolved)

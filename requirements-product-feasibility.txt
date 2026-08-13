@@ -1,0 +1,2 @@
+# Additional pinned dependency for the official USDA FPED 2017-2018 .xls file.
+xlrd==2.0.2

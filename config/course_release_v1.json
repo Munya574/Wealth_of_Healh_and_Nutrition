@@ -1,0 +1,28 @@
+{
+  "release_version": "course_release_v1",
+  "created_date": "2026-08-04",
+  "repository_root": "${REPO_ROOT}",
+  "modeling_run_root": "${MODELING_RUN_ROOT}",
+  "start_git": {
+    "branch": "modeling-training-fixes",
+    "commit_sha": "69e47291b1adf1d3db96fde200b21247f7794700"
+  },
+  "scientific_scope_frozen": true,
+  "external_cycle": "2011-2012",
+  "external_result_locked": true,
+  "post_external_tuning": false,
+  "current_model_artifacts": "${REPO_ROOT}/course_release_v1/locked_models",
+  "current_threshold_artifact": "${REPO_ROOT}/course_release_v1/locked_artifacts/threshold_policies.json",
+  "current_guideline_registry": "${REPO_ROOT}/config/guideline_registry_v3.json",
+  "canonical_reports": "${REPO_ROOT}/reports/final_project",
+  "canonical_notebooks": [
+    "${REPO_ROOT}/notebooks/Final_Project_Walkthrough.ipynb",
+    "${REPO_ROOT}/notebooks/Model_Validation_Walkthrough.ipynb"
+  ],
+  "product": {
+    "type": "local Streamlit MVP",
+    "deployment": "none",
+    "persistence": "session-only"
+  },
+  "claim_boundary": "Educational contemporaneous screening; not diagnosis, future risk, treatment, or clinical validation."
+}

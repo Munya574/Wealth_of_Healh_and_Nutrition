@@ -1,5 +1,7 @@
 # Wealth of Health and Nutrition — Project Plan & Task Board
 
+> **Current local v3 status:** the canonical Final Showcase release is described in `CURRENT_VERSION.md` and `presentation_package/README_FIRST.md`. This task board remains the historical Phase 1–4 provenance and should not be treated as the current architecture or presentation checklist.
+
 **Project logic:** We use NHANES data to study how modifiable diet and activity
 behaviors relate to metabolic-syndrome risk, while accounting for each
 participant's background and access conditions. **Random Forest** finds which

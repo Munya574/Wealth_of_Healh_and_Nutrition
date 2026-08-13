@@ -1,101 +1,92 @@
+
 # Wealth of Health and Nutrition
 
-A machine-learning project studying **which nutrition and exercise factors
-predict metabolic health**, using [NHANES](https://wwwn.cdc.gov/nchs/nhanes/Default.aspx)
-(National Health and Nutrition Examination Survey) data from the CDC.
+## 1. Project title and team
 
-Rather than predicting BMI, we model a **metabolic-health composite target** built
-from multiple clinical markers (e.g., glucose/HbA1c, blood pressure, lipids, waist
-circumference). The goal is to identify the dietary and physical-activity factors
-that most strongly relate to metabolic health.
+**Wealth of Health and Nutrition** — a team course project translating NHANES research into a responsible educational screening prototype. Team contributions and authorship remain as recorded in the project history and Git metadata.
 
-## Project structure
+**Final Showcase reviewers:** start with [presentation_package/README_FIRST.md](presentation_package/README_FIRST.md). It summarizes the 10-minute story, selected visuals, demo, and the decisions the team needs to review.
 
-```
-data/
-  raw/          # original NHANES .XPT/.csv files (gitignored, download locally)
-  processed/    # cleaned/merged output (gitignored)
-notebooks/      # Jupyter notebooks for EDA and modeling
-src/            # reusable Python modules
-  data_loading.py   # load and merge NHANES files on SEQN
-  preprocessing.py  # cleaning, column decoding, missing-value handling
-  target.py         # build the metabolic-health composite target
-  features.py       # feature selection / engineering
-```
+## 2. Overview
 
-See [data/README.md](data/README.md) for how to obtain the raw data.
+We investigated whether modifiable behavior data can identify current project-defined metabolic-syndrome status, how performance changes when richer context/body/measurement data are available, and how stable evidence can support safe recommendation prioritization. The final system is a local research/demo prototype, not diagnosis, future-risk prediction, treatment, or clinical validation.
 
-## Setup
+## 3. Research questions
 
-1. Create and activate a virtual environment:
+1. How well can modifiable behavior data identify current project-defined status?
+2. How does performance change with context, body, and clinical information?
+3. Which behavioral/dietary signals support interpretable recommendation prioritization?
+4. How can results be shown without overstating certainty or causality?
 
-   **Windows (PowerShell):**
-   ```powershell
-   python -m venv venv
-   .\venv\Scripts\Activate.ps1
-   ```
+## 4. Key findings
 
-   **macOS / Linux:**
-   ```bash
-   python -m venv venv
-   source venv/bin/activate
-   ```
+- Historical behavior RF/LR were weak (test AUC 0.572/0.538).
+- Expanded 23-feature behavior RF improved to OOF AUC 0.676 and historical holdout AUC 0.654, still moderate.
+- Broad Day-1 food patterns added no predictive AUC (delta −0.0013; CI included zero); this does not mean food is unrelated to health.
+- Locked v3 external-cycle AUC was 0.850 for R3 and 0.896 for R4-D3.
+- R1/R2 have no supported public bands and return Inconclusive.
+- Diet associations remain exploratory because the primary weighted fits have a convergence issue and approximate survey inference.
+- Recommendation coverage was 99.84% in development, which is coverage—not effectiveness.
 
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+## 5. Project evolution
 
-3. Download the raw NHANES files into `data/raw/` (see [data/README.md](data/README.md)).
-   The `data/raw/` and `data/processed/` folders are gitignored, so data stays local.
+11 behavior RF → five-feature LR → 23-feature behavior RF → negative food-pattern ablation → component decomposition → tiered R1–R5 Risk Engine → untouched 2011–2012 evaluation → separate guideline-controlled Recommendation Engine → local MVP.
 
-4. Launch Jupyter:
-   ```bash
-   jupyter notebook
-   ```
+The original RF-to-five-feature-LR workflow is retained as a **historical baseline**, not the current product architecture.
 
-## Running on Google Colab
+See [Project Walkthrough](reports/final_project/PROJECT_WALKTHROUGH.md).
 
-Colab is convenient because our data already lives in Google Drive — you can mount
-it and skip local downloads. Start from [notebooks/00_colab_setup.ipynb](notebooks/00_colab_setup.ipynb),
-or run these cells at the top of any notebook:
+## 6. Data and target
 
-```python
-# 1. Clone the repo (or `git pull` if already cloned)
-!git clone https://github.com/<your-org>/Wealth_of_Healh_and_Nutrition.git
-%cd Wealth_of_Healh_and_Nutrition
+Development uses NHANES 2013–2018 and external validation uses untouched 2011–2012. The project target is a contemporaneous 3-of-5 component rule using waist, blood pressure, HDL, triglycerides, and an HbA1c proxy. It is not a clinical diagnosis.
 
-# 2. Install dependencies
-!pip install -r requirements.txt
+## 7. Methods
 
-# 3. Mount Google Drive (where the NHANES files live)
-from google.colab import drive
-drive.mount('/content/drive')
+**Current local product architecture (v3):**
 
-# 4. Point the loaders at the Drive data folder (no download needed)
-import os
-os.environ["NHANES_RAW_DIR"] = "/content/drive/MyDrive/<path-to-nhanes-folder>"
+The final Risk Engine uses fixed tier-specific L2 Logistic Regression pipelines with fold-safe preprocessing, nested cycle calibration, locked product-policy thresholds, and subgroup abstention. R5 is deterministic. The Recommendation Engine uses observed gaps + stable RF prioritization + official guidelines + safety/user constraints.
 
-# 5. Import the project modules
-from src import data_loading, preprocessing, target, features
-```
+## 8. Validation
 
-Update the clone URL and the Drive path once the repo and shared folder are set.
-`src/data_loading.py` reads `NHANES_RAW_DIR` if set, so no code changes are needed
-to switch between local and Colab runs.
+Evidence includes historical train/test evaluation, repeated OOF behavior ablations, leave-one-cycle-out development, inner OOF calibration, fixed threshold policies, subgroup auditing, and one-shot external-cycle evaluation with no post-result tuning. See [Validation Report](reports/final_project/VALIDATION_REPORT.md).
 
-## Branch workflow
+## 9. Diet research
 
-- `main` is **protected** — do not commit directly to it.
-- All work happens on **feature branches** created off `main`.
-- Open a **pull request** to merge a feature branch back into `main`; get a review before merging.
+USDA FPED food mapping and separate exposure–component GLMs are preserved. The locked association table is exploratory and carries a visible nonconvergence/full-survey-method caveat. No causal diet claim is made.
 
-Suggested starting branches:
+## 10. Product translation
+
+The local Streamlit MVP has Guided, Simple, and Advanced modes, qualitative bands, Data Support, explicit Inconclusive behavior, observed-gap actions, technical details, session-only future tracking, and a synthetic monitoring concept. Exact personal percentages are never displayed.
+
+## 11. Demo instructions
 
 ```bash
-git checkout main && git pull
-git checkout -b data-cleaning
-git checkout -b feature-modeling
-git checkout -b recommendation
-git checkout -b eda
+python -m pip install -r app/requirements.txt
+PYTHONPATH=. python -m streamlit run app/streamlit_app.py --server.address 127.0.0.1
 ```
+
+See [RUN_ME.md](RUN_ME.md) and [app/README.md](app/README.md).
+
+## 12. Repository structure
+
+Canonical entry points are documented in [CURRENT_VERSION.md](CURRENT_VERSION.md) and [Repository Map](reports/final_project/REPOSITORY_MAP.md). The lightweight presentation handoff is under `presentation_package/`. Historical work is retained and indexed by [legacy_manifest.csv](archive/legacy_manifest.csv).
+
+## 13. Reproduction
+
+Both final notebooks are structured for fast local artifact-reading mode and include deterministic reconciliation checks. Full development commands are documented; the already-opened external cycle must not become a tuning loop. The public `course_release_v1/` directory contains only the locked artifacts needed for review and the local demo, not local Git dumps or command logs.
+
+## 14. Bias and limitations
+
+Cross-sectional/proxy target, short dietary recall, self-report error, missing clinical data, unequal subgroup performance/abstention, false reassurance/alarm, privacy, no recommendation-effect evidence, and no clinical/prospective validation. See the technical and monitoring reports.
+
+## 15. Next steps
+
+Resolve diet-model convergence with a validated complex-survey method; validate questionnaire mappings and usability; gather prospective outcomes; evaluate recommendation safety/effectiveness; expand subgroup/site validation; establish privacy/governance before any deployment.
+
+## 16. Team contributions
+
+The consolidation does not rewrite authorship. Consult Git history, task board, prior notebooks/reports, and team records for individual contributions.
+
+## 17. Citations
+
+NHANES/CDC data sources and official HHS/CDC/FDA/USDA/NIAAA guidance are documented in the [Technical Report](reports/final_project/TECHNICAL_REPORT.md) and [Guideline Registry](reports/final_project/GUIDELINE_REGISTRY.md).

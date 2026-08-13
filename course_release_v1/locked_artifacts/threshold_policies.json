@@ -1,0 +1,288 @@
+{
+  "ABC_behavior_context_body": {
+    "age_specific_thresholds_used": false,
+    "calibration_version": "nested_cycle_calibration_v3",
+    "calibrator_type": "isotonic",
+    "decision_ids": [
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "D8"
+    ],
+    "default_result_when_unsupported": "INCONCLUSIVE",
+    "development_n": 9425,
+    "development_prevalence": 0.3427055702917772,
+    "development_roc_auc": 0.8380418144064048,
+    "failure_reasons": [],
+    "global_policy_supported": true,
+    "high_threshold": 0.5597667638483966,
+    "legacy_holdout_loaded": false,
+    "low_threshold": 0.2765957446808511,
+    "post_abstention_gate": {
+      "high_band_n": 1136,
+      "high_band_ppv": 0.6575704225352113,
+      "low_band_n": 4122,
+      "low_band_npv": 0.901018922852984,
+      "passed": true
+    },
+    "selection_standards": {
+      "cycle_high_specificity_floor": 0.8,
+      "cycle_low_npv_floor": 0.85,
+      "high_ppv_min": 0.39270557029177716,
+      "high_specificity_min": 0.85,
+      "low_max_fraction_of_all_positives": 0.15,
+      "low_npv_min": 0.9,
+      "min_discrimination_auc": 0.7
+    },
+    "subgroup_restrictions": [
+      {
+        "action": "INCONCLUSIVE",
+        "dimension": "age_group",
+        "reason": "High-band specificity 0.647 < 0.80",
+        "value": "60+"
+      }
+    ],
+    "threshold_policy_version": "global_bands_subgroup_abstention_v3",
+    "tier": "ABC_behavior_context_body"
+  },
+  "AB_behavior_context": {
+    "age_specific_thresholds_used": false,
+    "calibration_version": "nested_cycle_calibration_v3",
+    "calibrator_type": "sigmoid",
+    "decision_ids": [
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "D8"
+    ],
+    "default_result_when_unsupported": "INCONCLUSIVE",
+    "development_n": 9478,
+    "development_prevalence": 0.3428993458535556,
+    "development_roc_auc": 0.7203293809594388,
+    "failure_reasons": [
+      "High band failed PPV or minimum-size gate after subgroup abstention"
+    ],
+    "global_policy_supported": false,
+    "high_threshold": null,
+    "legacy_holdout_loaded": false,
+    "low_threshold": null,
+    "post_abstention_gate": {
+      "high_band_n": 3,
+      "high_band_ppv": 0.0,
+      "low_band_n": 1131,
+      "low_band_npv": 0.9204244031830239,
+      "passed": false
+    },
+    "selection_standards": {
+      "cycle_high_specificity_floor": 0.8,
+      "cycle_low_npv_floor": 0.85,
+      "high_ppv_min": 0.39289934585355557,
+      "high_specificity_min": 0.85,
+      "low_max_fraction_of_all_positives": 0.15,
+      "low_npv_min": 0.9,
+      "min_discrimination_auc": 0.7
+    },
+    "subgroup_restrictions": [
+      {
+        "action": "INCONCLUSIVE",
+        "dimension": "age_group",
+        "reason": "Low-band NPV 0.803 < 0.85",
+        "value": "40-59"
+      },
+      {
+        "action": "INCONCLUSIVE",
+        "dimension": "age_group",
+        "reason": "Low-band NPV 0.783 < 0.85; High-band specificity 0.453 < 0.80",
+        "value": "60+"
+      }
+    ],
+    "threshold_policy_version": "global_bands_subgroup_abstention_v3",
+    "tier": "AB_behavior_context"
+  },
+  "A_behavior": {
+    "age_specific_thresholds_used": false,
+    "calibration_version": "nested_cycle_calibration_v3",
+    "calibrator_type": "uncalibrated",
+    "decision_ids": [
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "D8"
+    ],
+    "default_result_when_unsupported": "INCONCLUSIVE",
+    "development_n": 9478,
+    "development_prevalence": 0.3428993458535556,
+    "development_roc_auc": 0.647790030136851,
+    "failure_reasons": [
+      "D4 requires R1 LIMITED SUPPORT/INCONCLUSIVE",
+      "development ROC-AUC 0.648 < 0.70",
+      "no fitted calibrator passed the calibration selection policy"
+    ],
+    "global_policy_supported": false,
+    "high_threshold": null,
+    "legacy_holdout_loaded": false,
+    "low_threshold": null,
+    "selection_standards": {
+      "cycle_high_specificity_floor": 0.8,
+      "cycle_low_npv_floor": 0.85,
+      "high_ppv_min": 0.39289934585355557,
+      "high_specificity_min": 0.85,
+      "low_max_fraction_of_all_positives": 0.15,
+      "low_npv_min": 0.9,
+      "min_discrimination_auc": 0.7
+    },
+    "subgroup_restrictions": [],
+    "threshold_policy_version": "global_bands_subgroup_abstention_v3",
+    "tier": "A_behavior"
+  },
+  "D1_waist": {
+    "age_specific_thresholds_used": false,
+    "calibration_version": "nested_cycle_calibration_v3",
+    "calibrator_type": "isotonic",
+    "decision_ids": [
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "D8"
+    ],
+    "default_result_when_unsupported": "INCONCLUSIVE",
+    "development_n": 5048,
+    "development_prevalence": 0.313391442155309,
+    "development_roc_auc": 0.7701285305036537,
+    "failure_reasons": [],
+    "global_policy_supported": true,
+    "high_threshold": 0.5191740412979353,
+    "legacy_holdout_loaded": false,
+    "low_threshold": 0.2142857142857142,
+    "post_abstention_gate": {
+      "high_band_n": 712,
+      "high_band_ppv": 0.5449438202247191,
+      "low_band_n": 1310,
+      "low_band_npv": 0.9458015267175572,
+      "passed": true
+    },
+    "selection_standards": {
+      "cycle_high_specificity_floor": 0.8,
+      "cycle_low_npv_floor": 0.85,
+      "high_ppv_min": 0.363391442155309,
+      "high_specificity_min": 0.85,
+      "low_max_fraction_of_all_positives": 0.15,
+      "low_npv_min": 0.9,
+      "min_discrimination_auc": 0.7
+    },
+    "subgroup_restrictions": [
+      {
+        "action": "INCONCLUSIVE",
+        "dimension": "age_group",
+        "reason": "Low-band NPV 0.815 < 0.85",
+        "value": "60+"
+      }
+    ],
+    "threshold_policy_version": "global_bands_subgroup_abstention_v3",
+    "tier": "D1_waist"
+  },
+  "D2_waist_hba1c": {
+    "age_specific_thresholds_used": false,
+    "calibration_version": "nested_cycle_calibration_v3",
+    "calibrator_type": "isotonic",
+    "decision_ids": [
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "D8"
+    ],
+    "default_result_when_unsupported": "INCONCLUSIVE",
+    "development_n": 5048,
+    "development_prevalence": 0.313391442155309,
+    "development_roc_auc": 0.8271804920181821,
+    "failure_reasons": [],
+    "global_policy_supported": true,
+    "high_threshold": 0.5196850393700786,
+    "legacy_holdout_loaded": false,
+    "low_threshold": 0.25,
+    "post_abstention_gate": {
+      "high_band_n": 720,
+      "high_band_ppv": 0.6111111111111112,
+      "low_band_n": 1846,
+      "low_band_npv": 0.929035752979415,
+      "passed": true
+    },
+    "selection_standards": {
+      "cycle_high_specificity_floor": 0.8,
+      "cycle_low_npv_floor": 0.85,
+      "high_ppv_min": 0.363391442155309,
+      "high_specificity_min": 0.85,
+      "low_max_fraction_of_all_positives": 0.15,
+      "low_npv_min": 0.9,
+      "min_discrimination_auc": 0.7
+    },
+    "subgroup_restrictions": [
+      {
+        "action": "INCONCLUSIVE",
+        "dimension": "age_group",
+        "reason": "Low-band NPV 0.845 < 0.85",
+        "value": "60+"
+      }
+    ],
+    "threshold_policy_version": "global_bands_subgroup_abstention_v3",
+    "tier": "D2_waist_hba1c"
+  },
+  "D3_waist_hba1c_lipids": {
+    "age_specific_thresholds_used": false,
+    "calibration_version": "nested_cycle_calibration_v3",
+    "calibrator_type": "sigmoid",
+    "decision_ids": [
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "D8"
+    ],
+    "default_result_when_unsupported": "INCONCLUSIVE",
+    "development_n": 5048,
+    "development_prevalence": 0.313391442155309,
+    "development_roc_auc": 0.8876838064988186,
+    "failure_reasons": [],
+    "global_policy_supported": true,
+    "high_threshold": 0.364828252657855,
+    "legacy_holdout_loaded": false,
+    "low_threshold": 0.2489841718165865,
+    "post_abstention_gate": {
+      "high_band_n": 438,
+      "high_band_ppv": 0.7625570776255708,
+      "low_band_n": 1157,
+      "low_band_npv": 0.9334485738980121,
+      "passed": true
+    },
+    "selection_standards": {
+      "cycle_high_specificity_floor": 0.8,
+      "cycle_low_npv_floor": 0.85,
+      "high_ppv_min": 0.363391442155309,
+      "high_specificity_min": 0.85,
+      "low_max_fraction_of_all_positives": 0.15,
+      "low_npv_min": 0.9,
+      "min_discrimination_auc": 0.7
+    },
+    "subgroup_restrictions": [
+      {
+        "action": "INCONCLUSIVE",
+        "dimension": "age_group",
+        "reason": "Low-band NPV 0.842 < 0.85",
+        "value": "60+"
+      },
+      {
+        "action": "INCONCLUSIVE",
+        "dimension": "sex",
+        "reason": "High-band specificity 0.789 < 0.80",
+        "value": "1.0"
+      }
+    ],
+    "threshold_policy_version": "global_bands_subgroup_abstention_v3",
+    "tier": "D3_waist_hba1c_lipids"
+  }
+}

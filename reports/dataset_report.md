@@ -1,9 +1,13 @@
 # Wealth of Health and Nutrition — Phase 1 Dataset Report
 
 **Dataset version:** `nhanes_clean`  
-**Build date:** July 22, 2026  
-**Population:** NHANES participants age 20 years or older  
-**Cycles:** 2013–2014, 2015–2016, and 2017–2018  
+**Source cleaning build:** July 22, 2026
+
+**Generalized-target rebuild:** July 29, 2026
+
+**Population:** NHANES participants age 20 years or older
+
+**Cycles:** 2013–2014, 2015–2016, and 2017–2018
 **Status:** Updated cleaned dataset pending team verification
 
 ## 1. Purpose and scope
@@ -58,13 +62,19 @@ The uploaded dataset contained 29,400 unique `uid` values. After the adult filte
 | Uploaded merged dataset | All pooled records | 29,400 |
 | Adult master dataset | `age >= 20` | 17,057 |
 | Strict five-component label | All five components observed | 6,683 |
-| Primary combined label | Strict cases plus mathematically determinable triglyceride-missing cases | 12,125 |
-| Primary label = 1 | At least three positive components | 4,145 |
-| Primary label = 0 | Fewer than three positive components | 7,980 |
+| Primary combined label | Strict cases plus generalized deterministic recovery | 12,751 |
+| Primary label = 1 | At least three observed positive components | 4,351 |
+| Primary label = 0 | Cannot reach three even if every missing component were positive | 8,400 |
 | Reliable Day 1 dietary recall | `DR1DRSTZ == 1` | 14,806 |
-| Core supervised diet-model sample | Primary label known and Day 1 recall reliable | 11,431 |
+| Core supervised diet-model sample | Primary label known and Day 1 recall reliable | 11,848 |
 
-The difference between the earlier discussion estimate of approximately 11,524 and the current 12,125 labeled adults is expected. The current build applies the final `age >= 20` filter, recomputes blood pressure from repeated readings, and reconstructs omitted variables from the source components. The current counts should be treated as the reproducible candidate counts; the earlier numbers were planning estimates based on an older cleaned table.
+The current count is larger than the earlier triglyceride-only recovery build
+(12,125 labeled adults) because the generalized rule can recover a label when any
+component pattern is mathematically determinable. It adds 626 known primary labels
+overall and 417 participants to the reliable-diet supervised cohort. The strict
+complete-case count remains unchanged. No previously known primary label changed
+class: the 626 additions were formerly unresolved rows (420 newly determinable
+negative and 206 newly determinable positive).
 
 ## 4. Cleaning and derivation decisions
 
@@ -148,22 +158,28 @@ This strict complete-case label is available for sensitivity analysis and auditi
 
 ### 6.2 Primary combined label
 
-The primary `metabolic_syndrome` label implements the team’s final deterministic-recovery decision. It begins with the strict label and additionally considers participants for whom triglycerides alone are missing while waist, blood pressure, HDL, and HbA1c are all known:
+The primary `metabolic_syndrome` label implements generalized deterministic
+recovery. Let `known_positive` be the number of observed positive flags and
+`missing_n` be the number of missing flags:
 
-| Positive count among the four known components | Effect of unknown triglycerides | Primary label |
-|---:|---|---:|
-| 0–1 | Even a positive triglyceride flag cannot reach three | 0 |
-| 2 | Triglycerides determines whether the total is two or three | missing |
-| 3–4 | The participant already has at least three positive components | 1 |
+| Rule | Primary label | Reason |
+|---|---:|---|
+| `known_positive >= 3` | 1 | the participant already meets at least three criteria |
+| `known_positive + missing_n < 3` | 0 | even if every missing flag were positive, the total could not reach three |
+| otherwise | missing | plausible values of the missing components could change the final class |
 
-This procedure does not impute or guess a triglyceride measurement. It labels a record only when either possible triglyceride result leads to the same final class. `label_basis` records whether each result came from all five observed components, deterministic triglyceride-missing recovery, or remains unresolved because triglycerides is required.
+This procedure does not impute or guess any missing measurement. It assigns a
+label only when every possible combination of the missing components produces the
+same final class. `label_basis` records all-five-observed, deterministically
+positive with missing components, deterministically negative with missing
+components, or unresolved missing components.
 
 ## 7. Missing-data policy
 
 The project uses different missing-data rules for label construction and predictors:
 
 1. The five target components are never statistically imputed.
-2. Missing triglycerides may be bypassed only through the deterministic logic described above.
+2. Missing target components may be bypassed only through the generalized deterministic logic described above.
 3. An unreliable Day 1 recall excludes a participant from the core diet model but not from the master dataset.
 4. Predictor imputation occurs only after the train/test split.
 5. Imputation values must be learned from the training set and then applied unchanged to the held-out test set.
@@ -255,7 +271,7 @@ The local cleaning build passed the following automated checks:
 - Adult `uid` values are unique.
 - No train/test UID overlap in the baseline split.
 - Strict labels agree with the independently recomputed five-flag total.
-- Deterministically recovered labels agree with the four-known-component rule.
+- Deterministically recovered labels agree with the generalized lower/upper-bound rule.
 - Near-zero XPORT artifacts were normalized to zero.
 - Required derived fields exist in the output.
 - Survey design fields are absent from the model-ready output.
@@ -266,20 +282,46 @@ Two extreme laboratory records were also checked directly against the original X
 
 ## 11. Preliminary pipeline run
 
-A local baseline run was performed only to confirm that the cleaned dataset, shared UID split, and feature boundaries work end to end. Among 11,431 participants with a primary label and reliable Day 1 recall, 9,144 were assigned to training and 2,287 to the held-out test set using a stratified 80/20 split with random seed 42.
+A new frozen split was created after generalized recovery. Among 11,848
+participants with a primary label and reliable Day 1 recall, 9,478 were assigned
+to training and 2,370 to the held-out test set using a stratified 80/20 split with
+random seed 42. The prior 9,144/2,287 UID files belong to the triglyceride-only
+target version and must not be mixed with this dataset.
 
-The baseline Random Forest and Logistic Regression produced ROC-AUC values of approximately 0.572 and 0.584, respectively. These results are weak and are not a validation pass. They should not replace the team’s existing Random Forest notebook. The next action is to connect the existing notebook to the updated nhanes_clean.csv and shared UIDs, then perform training-only cross-validation, stable feature selection, and a single final held-out evaluation.
+The local Random Forest training workflow uses only the 9,478 training UIDs for
+preprocessing, 5-fold cross-validation, parameter selection, permutation importance,
+and threshold selection. Its mean training-CV ROC-AUC is 0.592. Logistic Regression
+uses the five RF-stable features and reaches training-CV ROC-AUC 0.573. RF was frozen
+as the primary model before one-time evaluation on all 2,370 test UIDs.
+
+Held-out ROC-AUC was 0.572 for RF and 0.538 for LR. RF recall was 0.614 and F1 was
+0.475 at the training-selected threshold. These are modest project-sample results,
+not clinical performance. RF calibration was poor relative to a constant-prevalence
+baseline, and subgroup performance was not uniform. K-means compares `k=2..6` on
+training UIDs and provisionally selects `k=3`; test participants receive feature-only
+cluster assignments from the frozen pipeline.
+
+On the strict-label sensitivity subset of 1,254 test participants with all five
+components observed, RF ROC-AUC was lower at 0.543 and LR was 0.522. The model
+ordering remained the same, but the weaker discrimination is a required caveat when
+interpreting benefits of generalized deterministic recovery.
 
 ## 12. Limitations
 
 1. The current primary label uses HbA1c ≥5.7% as the blood-sugar component rather than fasting glucose.
 2. Medication treatment for hypertension, dyslipidemia, or elevated glucose is not incorporated; the target is measurement-based.
 3. Triglycerides is structurally missing for many participants because it was measured in a fasting subsample.
-4. Deterministic recovery increases the labeled sample but does not recover participants whose four known components contain exactly two positives.
+4. Deterministic recovery increases the labeled sample but correctly leaves any
+   row unresolved when plausible values of the missing components could move the
+   total across the three-component threshold.
 5. Dietary intake is based on Day 1 recall and is subject to recall and day-to-day variability.
 6. Survey weights and design variables are not used in the models; conclusions apply to the analytic sample.
 7. The ten-record independent recalculation was performed with Codex assistance rather than signed by a named teammate; the team may add a human reviewer if required by the course rubric.
-8. Model performance, stability, calibration, and subgroup behavior remain to be validated.
+8. RF and LR were evaluated once on the frozen test set, but both remain weak
+   research models; RF probabilities are not sufficiently calibrated for individual
+   clinical-risk interpretation.
+9. Subgroup metrics are descriptive and show material variation, including
+   approximately chance RF discrimination among participants aged 20–39.
 
 ## 13. Freeze and approval checklist
 
@@ -289,11 +331,11 @@ The baseline Random Forest and Logistic Regression produced ROC-AUC values of ap
 - [x] Check the HDL and triglyceride extreme records against `HDL_I.xpt` and `TRIGLY_H.xpt`.
 - [ ] `column_dictionary.csv` is reviewed for final descriptions and units.
 - [x] Record the team decision to use HbA1c as the primary blood-sugar component.
-- [x] Record deterministic triglyceride-missing recovery as the primary label strategy.
+- [x] Record generalized deterministic recovery as the primary label strategy.
 - [x] Add automated checks preventing label-construction fields from entering the approved supervised feature lists.
-- [ ] The existing Random Forest notebook successfully reads the updated `nhanes_clean.csv` and shared train/test UIDs.
+- [x] The local RF/K-means scripts read the updated `nhanes_clean.csv` and shared train/test UIDs.
 - [x] Record the final filename and Drive location (`Datasets/Processed/nhanes_clean.csv`).
-- [ ] The Git commit and random seed are recorded in the run log.
+- [x] The local base commit, hashes, and random seed are recorded in the run log.
 
 ## 14. Reproducibility record
 
@@ -302,13 +344,14 @@ For every final run, record:
 | Item | Candidate value |
 |---|---|
 | Dataset filename | `nhanes_clean.csv` |
-| Build date | 2026-07-22 |
+| Source cleaning build | 2026-07-22 |
+| Generalized-target rebuild | 2026-07-29 |
 | Adult cutoff | age ≥20 |
 | Primary blood-sugar component | HbA1c ≥5.7% |
-| Primary label | strict plus deterministic triglyceride-missing recovery |
+| Primary label | strict plus generalized deterministic recovery |
 | Random split seed | 42 |
 | Core supervised sample | primary label known + reliable Day 1 recall |
-| Git branch | `phase1-data-cleaning` |
+| Local Git branch | `modeling-training-fixes` (base `69e4729`; not pushed) |
 | Independent label verification | 10/10 matched, 2026-07-22 |
 | Team approval date | to be filled |
 

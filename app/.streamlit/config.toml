@@ -1,0 +1,14 @@
+[theme]
+primaryColor = "#176B87"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EEF3F5"
+textColor = "#24313A"
+font = "sans serif"
+
+[server]
+address = "127.0.0.1"
+headless = true
+runOnSave = false
+
+[client]
+showSidebarNavigation = false

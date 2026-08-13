@@ -1,0 +1,30 @@
+path,purpose,publish_in_pr,presentation_relevance,technical_reference_relevance,reason,sensitive_large_local_only_status
+README.md,Public project overview,yes,high,medium,Canonical entry point,public
+CURRENT_VERSION.md,Current release pointer,yes,high,medium,Prevents version confusion,public
+RUN_ME.md,Portable execution instructions,yes,high,high,Required for demo and reproducibility,public
+presentation_package/,Minimal team handoff,yes,highest,medium,Tomorrow's review package,public
+app/,Canonical local Streamlit demo,yes,highest,high,Required for model interaction rubric,session-only no stored health data
+src/,Current model and product logic,yes,medium,highest,Required by app tests and reproducibility,public code
+tests/,Current automated tests,yes,low,highest,Verifies release contracts,public code
+scripts/,Model and report reproduction scripts,yes,low,high,Optional technical reference not required reading,public code
+scripts/*local_audit*; machine finalization; build_risk_product_v3_reports.py,Machine-specific execution logging and prior audit-report generation,no,none,internal,Operational history is not needed for a public review,retained only in original local worktree
+config/,Version guideline and user-input contracts,yes,medium,high,Required by app and methods,public metadata
+course_release_v1/locked_models/,Six locked v3 model bundles,yes,medium,high,Required to run canonical demo,small binary artifacts
+course_release_v1/locked_artifacts/,Derived validation and policy artifacts,yes,medium,highest,Required for metric reconciliation and app,derived de-identified NHANES outputs; no user-entered data
+figures/story/,Narrative figures,yes,highest,medium,Walkthrough and selected main-deck visuals,public generated assets
+figures/product/,Verified screenshots and labeled concepts,yes,highest,medium,Demo backup and product translation,public generated assets
+figures/technical/validation/,Technical validation figures,yes,appendix,highest,Q&A and validation report,public generated assets
+notebooks/Final_Project_Walkthrough.ipynb,First-reader notebook,yes,medium,high,Canonical reproducible narrative,public
+notebooks/Model_Validation_Walkthrough.ipynb,Validation notebook,yes,appendix,highest,Canonical metric checks,public
+notebooks/*other new local audit notebooks,Historical and development notebooks,no,none,medium,Not needed for tomorrow and would duplicate history,retain in original local worktree
+reports/final_project/,Canonical reports and registries,yes,high,highest,Supports GitHub rubric and progressive disclosure,public except local execution and QA audit logs
+reports/final_project/LOCAL_EXECUTION_RECORD.md,Machine-specific command history,no,none,internal,Contains local paths and operational noise,local-only
+reports/final_project/QA_RECORD.md,Local consolidation QA narrative,no,none,internal,Useful internally but not needed in public release,local-only
+reports/risk_product/*_v3.md except local execution record,Locked v3 methods model cards and decisions,yes,appendix,highest,Authoritative optional technical reference,public
+reports/risk_product/v1_v2_and_local_execution_material,Historical audits and superseded versions,no,none,internal,Retained locally and indexed but not required reading,local-only
+archive/,Historical index and preserved pre-release README,yes,low,medium,Prevents older work being mistaken for current,public index
+prototype/risk-first-v3/,Older static prototype,yes,low,medium,Preserved supporting implementation; Streamlit remains canonical,public supporting history
+data/raw/ and data/processed/,Raw and processed NHANES data,no,none,internal,Large public data must be obtained from source,ignored
+course_release_v1/commands logs patches Git dumps env freeze,Local audit material,no,none,internal,Machine-specific and unnecessary for evaluator/team,local-only ignored
+__pycache__ .DS_Store tmp .ipynb_checkpoints,Caches and temporary files,no,none,none,Not project artifacts,ignored
+Final PowerPoint or Google Slides,Final slide deck,no,not yet,none,Explicitly out of scope for this task,not created or shared

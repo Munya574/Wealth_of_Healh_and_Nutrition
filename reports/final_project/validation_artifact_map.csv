@@ -1,0 +1,11 @@
+artifact_id,artifact,path,model_tier,cohort,validation_type,purpose,status
+VA01,External row-level predictions,course_release_v1/locked_artifacts/external_predictions.csv,R1–R4,2011–2012,one-shot external-cycle,recompute ROC/PR/Brier/log loss,locked
+VA02,External score metrics,course_release_v1/locked_artifacts/external_calibration_metrics.csv,R1–R4,2011–2012,external-cycle,headline metrics,locked
+VA03,External metric intervals,course_release_v1/locked_artifacts/external_metric_intervals.csv,R1–R4,2011–2012,bootstrap,95% intervals,locked
+VA04,Band counts,course_release_v1/locked_artifacts/external_band_summary.csv,R1–R4,2011–2012,locked policy,bands and confusion reconstruction,locked
+VA05,Policy summary,course_release_v1/locked_artifacts/external_policy_confusion.csv,R1–R4,2011–2012,locked policy,operating metrics and harm counts,locked; semantic caveat
+VA06,Subgroup metrics,course_release_v1/locked_artifacts/external_subgroup_metrics.csv,R1–R4,2011–2012,external subgroup audit,age/sex metrics,locked
+VA07,Development calibration,course_release_v1/locked_artifacts/development_calibrator_metric_summary.csv,R1–R4,2013–2018,nested cycle OOF,calibrator selection evidence,locked
+VA08,Threshold policy,course_release_v1/locked_artifacts/threshold_policies.json,R1–R4,2013–2018,development-only selection,cutoffs and subgroup restrictions,locked
+VA09,Feature stability,course_release_v1/locked_artifacts/selected_model_permutation_stability.csv,expanded RF,2013–2018,held-out-fold permutation,global importance stability,historical supporting
+VA10,Validation notebook,notebooks/Model_Validation_Walkthrough.ipynb,all,all,executed fast mode,reader-facing reproduction,current
