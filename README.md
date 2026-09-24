@@ -9,6 +9,17 @@ from multiple clinical markers (e.g., glucose/HbA1c, blood pressure, lipids, wai
 circumference). The goal is to identify the dietary and physical-activity factors
 that most strongly relate to metabolic health.
 
+## AI4ALL symposium poster
+
+The one-page project poster is available in three formats:
+
+- [PDF](poster/Wealth_of_Nutrition_and_Body_Poster.pdf) — print/share version
+- [PNG](poster/Wealth_of_Nutrition_and_Body_Poster.png) — quick preview
+- [PowerPoint](poster/Wealth_of_Nutrition_and_Body_Poster.pptx) — editable source
+
+The poster summarizes the research question, modeling approach, external-cycle
+results, prototype, and responsible-AI boundaries.
+
 ## Project structure
 
 ```
